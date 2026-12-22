@@ -18,7 +18,7 @@ private struct Report: Decodable {
     let percent: Double?
 }
 
-@MainActor private final class Center: NSObject, @MainActor GKGameCenterControllerDelegate {
+@MainActor private final class Center: NSObject, GKGameCenterControllerDelegate {
     static let shared = Center()
     private var login: UIViewController?
     private var installed = false
@@ -71,8 +71,8 @@ private struct Report: Decodable {
         }
     }
 
-    func gameCenterViewControllerDidFinish(_ controller: GKGameCenterViewController) {
-        controller.dismiss(animated: true)
+    nonisolated func gameCenterViewControllerDidFinish(_ controller: GKGameCenterViewController) {
+        Task { @MainActor in controller.dismiss(animated: true) }
     }
 
     func share(_ text: String) {
