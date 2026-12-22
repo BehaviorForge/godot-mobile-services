@@ -1,0 +1,8 @@
+config_version=5
+[application]
+config/name="Mobile Services Demo"
+run/main_scene="res://main.tscn"
+[editor_plugins]
+enabled=PackedStringArray("res://addons/mobile_services/plugin.cfg")
+[rendering]
+renderer/rendering_method="gl_compatibility"

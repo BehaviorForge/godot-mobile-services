@@ -1,0 +1,10 @@
+[config]
+name="MobileServices"
+binary="MobileServices.a"
+initialization="bf_mobile_store_init"
+deinitialization="bf_mobile_store_deinit"
+use_swift_runtime=true
+
+[dependencies]
+system=["Foundation.framework", "StoreKit.framework", "GameKit.framework", "AVFAudio.framework"]
+linker_flags=["-ObjC"]

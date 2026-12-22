@@ -1,0 +1,15 @@
+/build/
+.godot/
+*.a
+*.aar
+*.jar
+*.p8
+*.p12
+*.mobileprovision
+*.keystore
+*.jks
+GoogleService-Info.plist
+google-services.json
+.env*
+.DS_Store
+/example/ios/plugins/MobileServices/

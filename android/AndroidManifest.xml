@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.behaviorforge.mobile">
+    <application>
+        <meta-data android:name="org.godotengine.plugin.v2.MobileServices"
+            android:value="org.behaviorforge.mobile.MobileServices" />
+    </application>
+</manifest>
