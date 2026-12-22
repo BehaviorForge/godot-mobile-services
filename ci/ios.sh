@@ -10,7 +10,7 @@ git -C "$GODOT_SOURCE" checkout --detach FETCH_HEAD
 build/venv/bin/scons -C "$GODOT_SOURCE" platform=ios arch=arm64 target=template_release core/version_generated.gen.h core/object/gdvirtual.gen.h core/extension/gdextension_interface.gen.h core/disabled_classes.gen.h
 ./ios/build.sh
 for a in example/ios/plugins/MobileServices/*.a; do
-  xcrun lipo -verify_arch arm64 "$a"
+  xcrun lipo "$a" -verify_arch arm64
   xcrun nm -gU "$a" > build/symbols
   for s in bf_mobile_store_init bf_mobile_game_center bf_mobile_analytics_init; do grep -q "$s" build/symbols; done
 done
