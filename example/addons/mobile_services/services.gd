@@ -2,7 +2,7 @@ extends RefCounted
 
 # Resolve by capability so desktop tests and partial exports remain usable.
 static func provider(method: StringName) -> Object:
-	for id in ["MobileServices", "BFMobileAnalytics"]:
+	for id in ["MobileServices", "BFMobileAnalytics", "BFGoogleServices"]:
 		if Engine.has_singleton(id):
 			var native := Engine.get_singleton(id)
 			if native.has_method(method):

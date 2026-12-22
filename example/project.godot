@@ -1,6 +1,7 @@
 config_version=5
 [application]
 config/name="Mobile Services Demo"
+config/icon="res://icon.svg"
 run/main_scene="res://main.tscn"
 [editor_plugins]
 enabled=PackedStringArray("res://addons/mobile_services/plugin.cfg")
