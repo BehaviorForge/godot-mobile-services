@@ -1,16 +1,24 @@
+<img src="example/icon.svg" width="82" alt="Linked mobile services">
+
 # Godot Mobile Services
 
-Native mobile features for Godot 4.7.2, with a small GDScript adapter and an example project. Source preview. Both libraries have been compiled locally. Device integration and store transactions still need testing in your own app.
+[![Build](https://github.com/BehaviorForge/godot-mobile-services/actions/workflows/build.yml/badge.svg)](https://github.com/BehaviorForge/godot-mobile-services/actions/workflows/build.yml)
+
+## Install from a release
+
+Download the plugin ZIP and SHA256SUMS from [Releases](https://github.com/BehaviorForge/godot-mobile-services/releases). Verify with `shasum -a 256 -c SHA256SUMS` from the download directory. Extract the ZIP next to project.godot. It contains addons/mobile_services and ios/plugins/MobileServices. Enable the plugin in the editor for Android Gradle builds or the iOS export preset for Apple devices. Use the source checkout for the demo.
+
+Native mobile features for Godot 4.7.2, with a small GDScript adapter and an example project. Integration preview. Both libraries have been compiled locally. Device integration and store transactions still need testing in your own app.
 
 | Capability | iOS 16+ (arm64 device) | Android |
 | --- | --- | --- |
 | Share plain text | System share sheet | System chooser |
 | Ask for a review | StoreKit prompt, once per app version | Open Play listing |
 | Memory / thermal state | Process footprint / Apple thermal state | PSS / Android thermal state on API 29+ |
-| Purchases | One StoreKit 2 non-consumable, restore | Unsupported |
-| Achievements and scores | Game Center | Unsupported |
-| Cloud saves | iCloud key-value storage | Unsupported |
-| Audio category | Playback or ambient | Unsupported |
+| Purchases | One StoreKit 2 non-consumable, restore | Play Billing + backend verification (optional) |
+| Achievements and scores | Game Center | Play Games (optional) |
+| Cloud saves | iCloud key-value storage | Play Games snapshots (optional) |
+| Audio category | Playback or ambient | Firebase Analytics and Crashlytics (optional) |
 | Optional diagnostics | Firebase Analytics and Crashlytics | Unsupported |
 
 ## Try it
@@ -39,6 +47,21 @@ Call `review()` from a user action. A true return indicates a request, never pro
 Install JDK 17+ (tested with 21), Android SDK platform 35 and the matching Godot Android export template. Set ANDROID_HOME and GODOT_ANDROID_TEMPLATE to the SDK directory and the full path of android_source.zip. Run `./android/build.sh`. Override ANDROID_API to select a different installed compile platform. The script uses javac, jar, unzip and zip. It compiles against the template without bundling the engine.
 
 Enable Mobile Services under Project Settings → Plugins. Install the Android build template and enable Gradle Build in the Android export preset. The export plugin adds MobileServices.aar to debug and release builds. The example uses no additional permissions.
+
+### Optional Android Google services
+
+The default Android plugin does not link Google services. To build the optional library from source, run `python3 android/google/build.py` after the core build. Both AARs are included in the release. Set the following in project.godot only after configuring the host:
+
+```ini
+[mobile_services]
+android/google=true
+```
+
+This enables **all** Google dependencies in the Gradle export. Configure your own Games project ID (com.google.android.gms.games.APP_ID metadata referencing a string resource), linked package and signing certificate, Play Console products, Firebase Android resources and Crashlytics Gradle integration in your custom Android template. Keep automatic collection disabled in the merged manifest. No secrets or app IDs are supplied. Without this configuration leave the flag off.
+
+Use the same invoke and poll calls as below. Android uses its own product ID and ignores the Apple build cutoff. Only offer a purchase after receiving the price and connecting your **own backend**. A verification_required event includes purchase_token. Send it securely to your backend for verification, account binding, idempotent fulfillment and acknowledgment. Never log the token. Pending or empty results do not prove entitlement. Query refresh after resuming. No backend is bundled.
+
+Authenticate explicitly via game_center. The dashboard opens achievements. Use steps for incremental achievements and percent=100 for unlock. For cloud saves invoke snapshot with [slot, true, text] or [slot, false, ""] after authentication. Use a 1–80 character alphanumeric slot with optional hyphens and underscores. Poll for snapshot / saved or loaded (data field). Play resolves conflicts using the most recently modified snapshot. Keep local backups. Cloud data is platform-specific.
 
 ## iOS
 

@@ -1,0 +1,9 @@
+com.android.billingclient:billing:8.0.0 76b3d92c30d2d5e8d22599f8d9c6d46cda031f3477fcdf2732fe1a88748c4f75
+com.google.android.gms:play-services-base:18.7.2 74f73bd76376c996c1be6c0a7c3090db636f8d0bd651daab1811dd32b490b60a
+com.google.android.gms:play-services-basement:18.7.1 030c838c41cae22dcfe8e96256cb8af4d3cd0e7deedc44455da08d00a392c399
+com.google.android.gms:play-services-games-v2:21.0.0 7a885f96f8e9a44c435635fbc559ede5c58139bbc5580aaa34eb7440cfb04789
+com.google.android.gms:play-services-measurement-api:22.5.0 14fb1fbb5c74ea718750c1fe274f3252e238524ab043cbb27b2e04d46d549210
+com.google.android.gms:play-services-tasks:18.3.0 139c526183c4fa954250642efd51101479f12c3695a1b602e3c730325fb8f6c1
+com.google.firebase:firebase-analytics:22.5.0 5c647c6d4f3cb38563c66aba5a89d8a46802bd18e36033646236a165330cdf39
+com.google.firebase:firebase-common:21.0.0 379287d7171371512493681b398e78c341b333cf974ee81a18b1d56e7c2e385d
+com.google.firebase:firebase-crashlytics:19.4.4 eb22f63e089c2ecdc976715c466994c6dcf97524c9ba5fa05721e7c9ca062d17
