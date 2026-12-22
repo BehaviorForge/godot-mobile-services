@@ -20,7 +20,9 @@ with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
         if not source.is_file() or source.is_symlink() or source.stat().st_size == 0:
             raise ValueError(f'Invalid asset {path}')
         z.write(source, str(path))
-    for name in ['README.md','DEPENDENCIES.md','LICENSE']:
+    z.write(example/'icon.svg', str(addon/'icon.svg'))
+    z.writestr(str(addon/'README.md'), (root/'README.md').read_text().replace('src="example/icon.svg"', 'src="icon.svg"'))
+    for name in ['DEPENDENCIES.md','LICENSE']:
         if (root/name).is_file():
             z.write(root/name,str(addon/name))
 with zipfile.ZipFile(archive) as z:
